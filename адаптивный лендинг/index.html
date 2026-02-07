@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Скрипт с defer -->
+    <script src="code.js" defer></script>
+  </head>
+  <body>
+    <!-- Навигация -->
+    <nav class="navbar">
+      <div class="logo">Figma Mastery</div>
+      <ul class="nav-links">
+        <li><a href="#about">О мастер‑классе</a></li>
+        <li><a href="#program">Программа</a></li>
+        <li><a href="#audience">Для кого</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <header class="site-header">
+      <div class="header-info">
+        <h1>Освой Figma за 2 часа</h1>
+        <p>Практический мастер‑класс для начинающих</p>
+        <!-- Кнопка для открытия модального окна -->
+        <button id="openModal" class="btn">Записаться</button>
+
+        <!-- Модальное окно -->
+        <div id="modalOverlay" class="modal-overlay">
+          <div class="modal-window">
+            <div class="modal-header">
+              <h3>Регистрация</h3>
+              <span class="close-btn" id="closeModal">&times;</span>
+            </div>
+            <div class="modal-content">
+              <form id="userForm">
+                <label>
+                  Ваше имя:
+                  <input type="text" id="name" required />
+                </label>
+                <label>
+                  Email:
+                  <input type="email" id="email" required />
+                </label>
+                <label>
+                  Телефон:
+                  <input type="tel" id="phone" required />
+                </label>
+                <button type="submit" class="btn-primary">Сохранить</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Кнопка для просмотра сохранённых данных -->
+        <button onclick="showUserData()">Посмотреть мои данные</button>
+      </div>
+      <div class="header-image">
+        <img src="figma.png" alt="Интерфейс Figma" />
+      </div>
+    </header>
+
+    <main>
+      <section id="about" class="about">
+        <h2>О мастер-классе</h2>
+        <p>
+          На этом мастер‑классе вы освоите основы Figma и создадите свой первый
+          проект по UI‑дизайну.
+        </p>
+      </section>
+      <section id="program">
+        <h2>Наша программа</h2>
+        <ol>
+          <li>Основы интерфейса</li>
+          <li>Работа с сетками и фреймами</li>
+          <li>Создание простого лендинга</li>
+          <li>Экспорт и совместная работа</li>
+        </ol>
+      </section>
+      <section id="audience" class="audience">
+        <h2>Для кого подойдет?</h2>
+        <div class="card-container">
+          <article class="card">
+            <img src="user.svg" alt="Иконка новичка" class="card__icon" />
+            <h3 class="card__title">Новички в дизайне</h3>
+            <p class="card__text">
+              Люди, которые только осваивают основы дизайна.
+            </p>
+          </article>
+          <article class="card">
+            <img src="code.svg" alt="угловая скобка" class="card__icon" />
+            <h3 class="card__title">Фронтендеры</h3>
+            <p class="card__text">
+              Программисты, которые хотят расширить свои навыки в UI.
+            </p>
+          </article>
+          <article class="card">
+            <img src="briefcase.svg" alt="портфель." class="card__icon" />
+            <h3 class="card__title">Новички в дизайне</h3>
+            <p class="card__text">
+              Внештатные специалисты, стремящиеся предлагать новые услуги».
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="reviews" class="reviews">
+        <h2>Отзывы</h2>
+        <div class="user-review">
+          <h4>Frutodrito</h4>
+          <p>
+            Отличный мастер-класс, остались только одни положительные эмоции,
+            объясняют доступным языком чуть ли не на пальцах, за что отдельный
+            респект, спасибо за этот опыт, буду дальше пробоавть развивать себя
+            в данной сфере
+          </p>
+        </div>
+        <div class="user-review">
+          <h4>Oleg</h4>
+          <p>
+            Я давно хотел разобраться в Figma, но откладывал. На мастер‑классе
+            всё оказалось гораздо проще, чем я думал: за пару часов я научился
+            работать с фреймами и сетками, собрал свой первый макет. Теперь могу
+            сам делать прототипы для клиентов и не зависеть от дизайнеров.
+          </p>
+        </div>
+        <div class="user-review">
+          <h4>San4es</h4>
+          <p>
+            До этого я занимался только версткой, но благодаря мастер‑классу
+            понял, как быстро создавать прототипы в Figma. Теперь могу сам
+            делать простые макеты для клиентов и экономить время на
+            согласовании. Отличный опыт!
+          </p>
+        </div>
+      </section>
+      <section id="faq" class="faq">
+        <!-- Контейнер всего блока FAQ -->
+        <h2 class="faq__title">Вопросы и ответы</h2>
+        <!-- Заголовок блока -->
+
+        <div class="faq__list">
+          <!-- Список вопросов -->
+
+          <!-- Один вопрос-ответ -->
+          <details class="faq__item">
+            <!-- Тег details делает блок раскрывающимся -->
+            <summary class="faq__question">
+              Когда проходит мастер‑класс?
+            </summary>
+            <!-- Заголовок вопроса -->
+            <p class="faq__answer">
+              Каждую субботу онлайн. После заявки вы получите письмо с датой и
+              временем.
+            </p>
+            <!-- Ответ -->
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">Сколько стоит участие?</summary>
+            <p class="faq__answer">
+              Бесплатно для первых 20 участников, далее — символическая плата.
+            </p>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">Что нужно подготовить?</summary>
+            <p class="faq__answer">
+              Компьютер и интернет. Figma работает в браузере, установка не
+              требуется.
+            </p>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">Можно ли получить запись?</summary>
+            <p class="faq__answer">
+              Да, запись будет доступна всем участникам в течение недели.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contacts" class="footer">
+      <div class="footer__container">
+        <div class="footer__contacts">
+          <p class="footer__text">Связаться с нами:</p>
+          <ul class="footer__links">
+            <li>
+              <a href="mailto:info@example.com" class="footer__link"
+                >info@example.com</a
+              >
+            </li>
+            <li>
+              <a href="https://t.me/username" class="footer__link">Telegram</a>
+            </li>
+            <li>
+              <a href="https://facebook.com/username" class="footer__link"
+                >Facebook</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="footer__copy">
+          <p>© 2026 Мастер‑класс по Figma</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

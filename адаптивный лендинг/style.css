@@ -1,0 +1,767 @@
+/* Указываем box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Убираем внутренние отступы */
+ul[class],
+ol[class] {
+  padding: 0;
+}
+
+/* Убираем внешние отступы */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul[class],
+ol[class],
+li,
+figure,
+figcaption,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+:root {
+  --primary-color: #667eea;
+  --secondary-color: #764ba2;
+  --accent-color: #f093fb;
+  --text-dark: #2d3748;
+  --text-light: #718096;
+  --bg-light: #f7fafc;
+  --bg-white: #ffffff;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --radius: 12px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Глобальные стили для всего документа */
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+    Cantarell, sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-white) 100%);
+  overflow-x: hidden;
+}
+
+/* Навигация - исправлена позиция и добавлена работа ссылок */
+/* Фиксированная панель вверху страницы с затемнением фона */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1rem 0;
+  z-index: 1000;
+  box-shadow: var(--shadow-sm);
+  animation: slideDown 0.5s ease-out;
+}
+
+/* Анимация появления навигации сверху */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Логотип центрирован с отступами */
+.navbar .logo {
+  font-weight: 700;
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  text-align: center;
+  margin: 0 2rem;
+}
+
+/* Список ссылок в навигации */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* Стилизация ссылок в навигации */
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+}
+
+/* Анимация подчеркивания при наведении */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary-color);
+  transition: width 0.3s ease;
+}
+
+/* Эффект при наведении на ссылку */
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Плавная прокрутка к секциям при клике на ссылки */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Шапка сайта */
+.site-header {
+  margin-top: 80px;
+  padding: 4rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  min-height: 60vh;
+}
+
+/* Заголовок в шапке */
+.header-info h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 1s ease-out;
+}
+
+/* Анимация появления заголовка */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Описание в шапке */
+.header-info p {
+  font-size: 1.25rem;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+  animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+/* Кнопка в шапке */
+.btn {
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-md);
+  animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+/* Эффект при наведении на кнопку */
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  background: linear-gradient(
+    135deg,
+    var(--secondary-color),
+    var(--accent-color)
+  );
+}
+
+/* Изображение в шапке */
+.header-image {
+  animation: fadeInRight 1s ease-out;
+}
+
+/* Анимация появления изображения */
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Стилизация изображения */
+.header-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Анимация "парения" изображения */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Основной контент */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Стилизация секций */
+section {
+  margin-bottom: 4rem;
+}
+
+/* Заголовки секций */
+h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+
+/* Линия под заголовком */
+h2::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--primary-color);
+  border-radius: 2px;
+}
+
+/* Секция "О мастер-классе" */
+.about {
+  text-align: center;
+}
+
+/* Абзац в секции "О мастер-классе" */
+.about p {
+  font-size: 1.2rem;
+  color: var(--text-light);
+  margin: 0 auto;
+  max-width: 800px;
+  line-height: 1.8;
+}
+
+/* Секция "Наша программа" */
+.program {
+  text-align: center;
+}
+
+/* Маркированный список в программе */
+ol {
+  max-width: 600px;
+  margin: 2rem auto;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-light);
+}
+
+/* Карточки для раздела "Для кого" */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+/* Стилизация отдельной карточки */
+.card {
+  background: var(--bg-white);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  border: 2px solid transparent;
+}
+
+/* Эффект при наведении на карточку */
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-color);
+}
+
+/* Иконка в карточке */
+.card__icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 1rem;
+}
+
+/* Заголовок в карточке */
+.card__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+}
+
+/* Текст в карточке */
+.card__text {
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* Секция отзывов - исправлен цвет при наведении */
+.reviews {
+  background: var(--bg-white);
+  padding: 3rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+/* Отдельный отзыв */
+.user-review {
+  background: var(--bg-light);
+  padding: 2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  border-left: 4px solid var(--primary-color);
+  transition: var(--transition);
+}
+
+/* Эффект при наведении на отзыв */
+.user-review:hover {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  transform: translateX(10px);
+}
+
+/* Имя пользователя в отзыве */
+.user-review h4 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--primary-color);
+}
+
+/* Текст отзыва */
+.user-review p {
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* FAQ - вопросы и ответы */
+.faq {
+  background: var(--bg-white);
+  padding: 3rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+/* Заголовок FAQ */
+.faq__title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 3rem;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+
+/* Список вопросов */
+.faq__list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Отдельный вопрос-ответ */
+.faq__item {
+  background: var(--bg-light);
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Вопрос */
+.faq__question {
+  background: var(--bg-white);
+  padding: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: var(--text-dark);
+  transition: var(--transition);
+}
+
+/* Эффект при наведении на вопрос */
+.faq__question:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* Символ раскрытия вопроса */
+.faq__question::after {
+  content: "+";
+  font-size: 2rem;
+  transition: var(--transition);
+}
+
+/* Изменение символа при раскрытии */
+details[open] .faq__question::after {
+  content: "—";
+  color: var(--primary-color);
+}
+
+/* Ответ */
+.faq__answer {
+  padding: 0 1.5rem 1.5rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* Подвал */
+.footer {
+  background: var(--text-dark);
+  color: white;
+  padding: 3rem 2rem 1rem;
+  margin-top: 4rem;
+}
+
+/* Контейнер подвала */
+.footer__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Контакты в подвале */
+.footer__contacts {
+  text-align: left;
+}
+
+/* Текст контактов */
+.footer__text {
+  margin-bottom: 1rem;
+  color: var(--text-light);
+}
+
+/* Список ссылок в подвале */
+.footer__links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Стилизация ссылок в подвале */
+.footer__link {
+  color: white;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+/* Эффект при наведении на ссылку в подвале */
+.footer__link:hover {
+  color: var(--primary-color);
+}
+
+/* Копирайт в подвале */
+.footer__copy {
+  text-align: right;
+  color: var(--text-light);
+}
+
+/* Адаптивность - мобильная версия */
+@media (max-width: 768px) {
+  /* Навигация на мобильных */
+  .navbar {
+    position: relative;
+  }
+
+  .navbar .logo {
+    margin: 0 1rem;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    margin: 0 -2rem;
+  }
+
+  /* Шапка на мобильных */
+  .site-header {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+
+  .header-info h1 {
+    font-size: 2.5rem;
+  }
+
+  .header-info p {
+    font-size: 1rem;
+  }
+
+  /* Секции на мобильных */
+  h2 {
+    font-size: 2rem;
+  }
+
+  .about p {
+    font-size: 1.1rem;
+  }
+
+  ol {
+    font-size: 1rem;
+  }
+
+  /* Подвал на мобильных */
+  .footer__container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer__contacts {
+    text-align: center;
+  }
+
+  .footer__copy {
+    text-align: center;
+    margin-top: 2rem;
+  }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 480px) {
+  .header-info h1 {
+    font-size: 2rem;
+  }
+
+  .btn {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* Стили для оверлея (подложки) */
+.modal-overlay {
+  display: none; /* По умолчанию скрыто */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7); /* Полупрозрачный фон */
+  z-index: 1000; /* Высокий z-index для отображения над другими элементами */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Стили для контейнера модального окна */
+.modal-window {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+/* Стили для заголовка модального окна */
+.modal-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #eaeaea;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+/* Стили для кнопки закрытия */
+.close-btn {
+  font-size: 24px;
+  font-weight: bold;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+/* Стили для содержимого модального окна */
+.modal-content {
+  padding: 20px;
+  max-height: 70vh; /* Максимальная высота для скролла */
+  overflow-y: auto; /* Добавление скролла при необходимости */
+}
+
+/* Стили для футера модального окна */
+.modal-footer {
+  padding: 15px 20px;
+  border-top: 1px solid #eaeaea;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Анимация появления модального окна */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Стили для показа модального окна */
+.modal-overlay.active {
+  display: flex; /* Меняем на flex для центрирования */
+}
+
+/* Стили для кнопок */
+.btn-primary,
+.btn-secondary {
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary {
+  background-color: #5c6bc0;
+  color: white;
+  border: none;
+}
+
+.btn-secondary {
+  background-color: #f5f5f5;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.btn-primary:hover {
+  background-color: #3949ab;
+}
+
+.btn-secondary:hover {
+  background-color: #e9e9e9;
+}
+
+/* Адаптация для планшетов */
+@media (max-width: 768px) {
+  .modal-window {
+    width: 95%;
+    max-width: 600px;
+  }
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 480px) {
+  .modal-window {
+    width: 100%;
+    border-radius: 0;
+    height: 100%;
+    max-height: 100vh;
+  }
+
+  .modal-header {
+    padding: 12px 15px;
+  }
+
+  .modal-content {
+    padding: 15px;
+  }
+
+  .modal-footer {
+    padding: 12px 15px;
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+
+  .close-btn {
+    font-size: 30px; /* Увеличиваем для удобства тапа */
+  }
+}
